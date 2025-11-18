@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Chat Application</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<!-- Username Entry Page -->
+<div id="username-page">
+    <div class="username-page-container">
+        <h1 class="title">Enter Chat Room</h1>
+        <form id="usernameForm" name="usernameForm">
+            <div class="form-group">
+                <input type="text"
+                       id="username"
+                       placeholder="Enter your username"
+                       autocomplete="off"
+                       class="form-control"
+                       required />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="accent submit-btn">Start Chatting</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Chat Page -->
+<div id="chat-page" class="hidden">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>WebSocket Chat</h2>
+            <span id="connected-user" class="connected-user"></span>
+        </div>
+        <div class="connecting">
+            <span id="connection-status">Connecting...</span>
+        </div>
+        <ul id="messageArea">
+            <!-- Messages will be displayed here -->
+        </ul>
+        <form id="messageForm" name="messageForm">
+            <div class="form-group">
+                <div class="input-group">
+                    <input type="text"
+                           id="message"
+                           placeholder="Type your message..."
+                           autocomplete="off"
+                           class="form-control"
+                           required />
+                    <button type="submit" class="primary send-btn">Send</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Include SockJS and STOMP libraries -->
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
